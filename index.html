@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Pelatihan KTI - DPC KESAN SINJAI</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        themeBlue: '#1c3968',  // Warna biru tua dari poster
+                        themeGreen: '#619b80', // Warna hijau dari poster
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang grid menyerupai buku tulis seperti di poster */
+        body {
+            background-color: #fcfcfc;
+            background-image: 
+                linear-gradient(#e5e7eb 1px, transparent 1px),
+                linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: center center;
+        }
+
+        /* Floating Label CSS */
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 1rem 1rem 1rem 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #619b80;
+            box-shadow: 0 0 0 4px rgba(97, 155, 128, 0.1);
+            background-color: #ffffff;
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            font-size: 0.95rem;
+            background-color: transparent;
+            padding: 0 0.25rem;
+        }
+
+        .input-group textarea ~ label {
+            top: 1.5rem;
+        }
+
+        /* Float effect when focused or has value */
+        .input-group input:focus ~ label,
+        .input-group input:not(:placeholder-shown) ~ label,
+        .input-group textarea:focus ~ label,
+        .input-group textarea:not(:placeholder-shown) ~ label {
+            top: 0;
+            left: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1c3968;
+            background-color: #ffffff;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 1.1rem;
+            color: #94a3b8;
+            font-size: 1.25rem;
+            transition: color 0.3s;
+        }
+
+        .input-group input:focus ~ .input-icon,
+        .input-group textarea:focus ~ .input-icon {
+            color: #619b80;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #619b80; }
+
+        /* Animation for appearance */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 py-10 antialiased text-slate-800">
+
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 animate-fade-up">
+        
+        <!-- Header Banner -->
+        <div class="bg-themeBlue p-8 relative overflow-hidden">
+            <!-- Decorative accents -->
+            <div class="absolute -right-10 -top-10 w-32 h-32 bg-themeGreen rounded-full opacity-20 blur-2xl"></div>
+            <div class="absolute -left-10 -bottom-10 w-32 h-32 bg-white rounded-full opacity-10 blur-xl"></div>
+            
+            <div class="relative z-10 text-center">
+                <div class="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                    Eksklusif & Gratis
+                </div>
+                <h1 class="text-3xl font-extrabold text-white mb-2 tracking-tight">PELATIHAN</h1>
+                <h2 class="text-2xl font-bold text-themeGreen bg-white inline-block px-3 py-1 rounded-md mb-2 shadow-sm transform -rotate-1">KARYA TULIS ILMIAH</h2>
+                
+                <div class="mt-4 pt-4 border-t border-white/20">
+                    <p class="text-sm text-slate-200 font-medium tracking-widest">DPC KESAN SINJAI</p>
+                    <p class="text-xs text-slate-300 mt-1"><i class="ph ph-calendar-blank mr-1"></i> Kamis, 14 Mei 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="p-8">
+            <div class="text-center mb-8">
+                <p class="text-sm text-slate-500">Silakan lengkapi data diri Anda di bawah ini untuk mendaftar pelatihan.</p>
+            </div>
+
+            <form id="registrationForm" onsubmit="processRegistration(event)">
+                
+                <div class="input-group">
+                    <input type="text" id="nama" name="nama" placeholder=" " required autocomplete="name">
+                    <i class="ph ph-user input-icon"></i>
+                    <label for="nama">Nama Lengkap</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="instansi" name="instansi" placeholder=" " required>
+                    <i class="ph ph-buildings input-icon"></i>
+                    <label for="instansi">Asal Sekolah / Instansi</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder=" " required pattern="[0-9]{10,15}" title="Masukkan nomor yang valid (10-15 angka)">
+                    <i class="ph ph-whatsapp-logo input-icon"></i>
+                    <label for="whatsapp">Nomor WhatsApp</label>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="alasan" name="alasan" rows="3" placeholder=" " required></textarea>
+                    <i class="ph ph-chat-centered-text input-icon" style="top: 1rem;"></i>
+                    <label for="alasan">Alasan Mengikuti Pelatihan</label>
+                </div>
+
+                <div class="mt-8">
+                    <button type="submit" id="submitBtn" class="w-full bg-themeBlue hover:bg-themeGreen text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-themeBlue/30 hover:shadow-themeGreen/40 transition-all duration-300 flex items-center justify-center group active:scale-[0.98]">
+                        <span>Kirim Pendaftaran via WhatsApp</span>
+                        <i class="ph-bold ph-paper-plane-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Footer Jargon -->
+            <div class="mt-8 text-center">
+                <p class="text-xs font-bold text-themeBlue tracking-widest flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-lightning text-themeGreen text-lg"></i>
+                    BANGKIT BANGKIT BANGKIT
+                    <i class="ph-fill ph-lightning text-themeGreen text-lg"></i>
+                </p>
+                <p class="text-[10px] text-slate-400 mt-2">Kebangkitan Siswa Nusantara Cabang Sinjai</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to handle Form Submission to WhatsApp -->
+    <script>
+        function processRegistration(event) {
+            event.preventDefault(); // Mencegah reload halaman
+
+            // Ambil elemen tombol untuk efek loading
+            const btn = document.getElementById('submitBtn');
+            const originalBtnHtml = btn.innerHTML;
+            
+            // Ubah tombol jadi status loading
+            btn.innerHTML = `<i class="ph ph-spinner animate-spin text-xl"></i> <span class="ml-2">Memproses...</span>`;
+            btn.disabled = true;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            // Ambil data dari input form
+            const nama = document.getElementById('nama').value.trim();
+            const instansi = document.getElementById('instansi').value.trim();
+            const whatsappInput = document.getElementById('whatsapp').value.trim();
+            const alasan = document.getElementById('alasan').value.trim();
+
+            // Nomor WA Tujuan (Format International tanpa '+' atau awalan '0' diganti '62')
+            const destinationNumber = "6287731949761";
+
+            // Menyusun teks pesan
+            const message = `Halo Admin KESAN Sinjai, saya ingin mendaftar *Pelatihan Karya Tulis Ilmiah*.%0A%0A` +
+                            `Berikut adalah data diri saya:%0A` +
+                            `*Nama Lengkap:* ${nama}%0A` +
+                            `*Asal Instansi:* ${instansi}%0A` +
+                            `*Nomor WA:* ${whatsappInput}%0A` +
+                            `*Alasan Mengikuti:* ${alasan}%0A%0A` +
+                            `Terima kasih.%0A%0A` +
+                            `_BANGKIT BANGKIT BANGKIT!_`;
+
+            // Membuat link WA
+            const whatsappURL = `https://wa.me/${destinationNumber}?text=${message}`;
+
+            // Simulasi proses kecil agar UI terasa reaktif, lalu buka WhatsApp
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+                
+                // Reset form dan kembalikan state tombol
+                document.getElementById('registrationForm').reset();
+                btn.innerHTML = originalBtnHtml;
+                btn.disabled = false;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
